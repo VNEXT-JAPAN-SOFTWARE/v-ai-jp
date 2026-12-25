@@ -181,4 +181,4 @@ mọi phần tử `.reveal` hiện bình thường thay vì ẩn vĩnh viễn.
 ## Design tokens
 
 Navy `#0a2550` · Blue `#1e63d6` · V-Brain `#0a3d91` · V-Kaimei `#c2410c` ·
-Zumen-Agent `#15803d` · V-Protect `#5a3ac9` · Font: Noto Sans JP + Space Grotesk.
+Zumen-Agent `#15803d` · V-Protect `#a9420b` · Font: Noto Sans JP + Space Grotesk.
