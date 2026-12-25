@@ -69,7 +69,7 @@ hướng ngược về chính trang này, và Google nhận hai tín hiệu trá
 | Thứ | Ở đâu | Ghi chú |
 |---|---|---|
 | `title`, `description` | `<head>` | Có chữ **V-AI** — chính tên miền, mà trước đó không xuất hiện lần nào trên trang |
-| Ảnh xem trước | `assets/img/og-image.png` | 1200×630 PNG. Đừng dùng `hero-platform.webp`: WebP không hiện được ở mọi bot xem trước, và nó 1376×768 chứ không phải cỡ đã khai |
+| Ảnh xem trước | `assets/img/og-image.png` | 1200×630 PNG. Đừng dùng `hero-platform.webp`: WebP không hiện được ở mọi bot xem trước, và nó 1376×768 chứ không phải cỡ đã khai. Có ảnh hero 4 sản phẩm bên trong: đổi hero hay khẩu hiệu thì dựng lại ảnh này |
 | Dữ liệu có cấu trúc | `<script type="application/ld+json">` | `Organization` · `WebSite` · `WebPage` · 4 `SoftwareApplication`. `@id` của V-Brain và V-Kaimei trùng `@id` trong prerender của hai site ấy để Google nối thành một thực thể. **Chỉ khai điều có thật** — không bịa địa chỉ, giá, hồ sơ mạng xã hội |
 | Heading | thân trang | 1 `h1` (khẩu hiệu); tên 3 sản phẩm là `h3`; khối `#products` có một `h2` ẩn khỏi mắt |
 | `robots.txt`, `sitemap.xml` | gốc repo | Một URL duy nhất; không khai `lastmod` vì trang đổi theo mỗi lần sửa |
@@ -94,13 +94,16 @@ Muốn giữ private thì chuyển sang Cloudflare Pages hoặc Vercel.
 | Mục | Vị trí | Việc cần làm |
 |---|---|---|
 | Form liên hệ | script cuối `index.html` | Gửi tới `<meta name="contact-endpoint">` (API của V-Brain), chỉ báo thành công khi máy chủ trả OK. ⚠️ API chưa cho phép origin `https://v-ai.jp` (preflight 403, đo 2026-12-25): thêm trước khi đưa lên |
-| Ảnh chờ vẽ | `assets/hero-platform.webp`, card V-Protect, `og-image.png` | Hero và ảnh chia sẻ còn 3 sản phẩm và chữ "CAD Check"; card V-Protect đang để logo |
 | 会社概要 | `#company` | Bổ sung 所在地・設立・代表者・電話番号 khi có thông tin chính thức |
 | Privacy policy | footer + form note | Trỏ `https://vnext.co.jp/privacy-policy.html` (chính sách cấp công ty). Chưa có văn bản 利用規約 riêng nên link ấy đã gỡ |
 
 ## Ảnh minh hoạ sản phẩm
 
-Ba card dùng `<picture>`: trình duyệt lấy WebP, `.png` là bản dự phòng.
+Trang đang dùng `assets/shot-{brain,kaimei,cad,protect}.webp` (800×500). Hero `assets/hero-platform.webp`
+có 4 bảng trải 13–87% bề ngang ảnh nên đặt theo bề ngang (`data-hero-pic`), đừng trả về `cover`:
+hai bảng ngoài sẽ bị cắt. Ảnh hero và card V-Protect do Codex vẽ (2026-12-25).
+
+Bản cũ (`assets/img/`): ba card dùng `<picture>`: trình duyệt lấy WebP, `.png` là bản dự phòng.
 
 | File | WebP | PNG |
 |---|---|---|
