@@ -100,9 +100,10 @@ Muốn giữ private thì chuyển sang Cloudflare Pages hoặc Vercel.
 ## Ảnh minh hoạ sản phẩm
 
 Trang đang dùng `assets/shot-{brain,kaimei,cad,protect}.webp` (800×500). Hero `assets/hero-platform.webp`
-(1672×941) là mô hình thành phố bằng giấy, 4 khối màu = 4 sản phẩm. Ảnh **không có chữ**: nhãn là HTML
-(`data-hero-tag`), đặt theo % của ảnh; đổi ảnh thì chỉnh lại toạ độ nhãn. Ảnh hero và card V-Protect do
-Codex vẽ (2026-12-25), theo hướng ảnh chụp vật thật: không neon, không hologram, không để AI vẽ chữ hay logo.
+(1536×1024) gồm 4 cảnh, mỗi cảnh cho thấy một sản phẩm **làm gì**. Ảnh **không có chữ**: tên, câu giải thích
+và logo ở giữa là HTML (`data-hero-cap`, `data-hero-mark`), đặt theo % của ảnh. Nền hero `#d6ecfc` phải khớp
+nền ảnh. Ảnh hero và card V-Protect do Codex vẽ (2026-12-25), cùng phong cách 3 card kia: đầu vào → AI → kết quả.
+Đừng thay bằng ảnh đẹp mà không nói được sản phẩm làm gì.
 
 Bản cũ (`assets/img/`): ba card dùng `<picture>`: trình duyệt lấy WebP, `.png` là bản dự phòng.
 
