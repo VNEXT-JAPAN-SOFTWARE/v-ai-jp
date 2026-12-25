@@ -1,6 +1,6 @@
 # v-ai.jp — VNEXT AI Platform Landing Page
 
-Landing page tổng cho 3 sản phẩm **V-Brain · V-Kaimei · CAD Check**, dựng theo
+Landing page tổng cho 4 sản phẩm **V-Brain · V-Kaimei · Zumen-Agent · V-Protect**, dựng theo
 artboard **1a** ("Trang đầy đủ — hero 3 cột") trong `V-AI Landing.dc.html`
 (Claude Design project `d57fccc2`).
 
@@ -69,8 +69,8 @@ hướng ngược về chính trang này, và Google nhận hai tín hiệu trá
 | Thứ | Ở đâu | Ghi chú |
 |---|---|---|
 | `title`, `description` | `<head>` | Có chữ **V-AI** — chính tên miền, mà trước đó không xuất hiện lần nào trên trang |
-| Ảnh xem trước | `assets/img/og-image.png` | 1200×630 PNG. Đừng dùng `hero-platform.webp`: WebP không hiện được ở mọi bot xem trước, và nó 1376×768 chứ không phải cỡ đã khai |
-| Dữ liệu có cấu trúc | `<script type="application/ld+json">` | `Organization` · `WebSite` · `WebPage` · 3 `SoftwareApplication`. `@id` của V-Brain và V-Kaimei trùng `@id` trong prerender của hai site ấy để Google nối thành một thực thể. **Chỉ khai điều có thật** — không bịa địa chỉ, giá, hồ sơ mạng xã hội |
+| Ảnh xem trước | `assets/img/og-image.png` | 1200×630 PNG. Đừng dùng `hero-platform.webp`: WebP không hiện được ở mọi bot xem trước, và nó khác cỡ đã khai. Có ảnh hero 4 sản phẩm bên trong: đổi hero hay khẩu hiệu thì dựng lại ảnh này |
+| Dữ liệu có cấu trúc | `<script type="application/ld+json">` | `Organization` · `WebSite` · `WebPage` · 4 `SoftwareApplication`. `@id` của V-Brain và V-Kaimei trùng `@id` trong prerender của hai site ấy để Google nối thành một thực thể. **Chỉ khai điều có thật** — không bịa địa chỉ, giá, hồ sơ mạng xã hội |
 | Heading | thân trang | 1 `h1` (khẩu hiệu); tên 3 sản phẩm là `h3`; khối `#products` có một `h2` ẩn khỏi mắt |
 | `robots.txt`, `sitemap.xml` | gốc repo | Một URL duy nhất; không khai `lastmod` vì trang đổi theo mỗi lần sửa |
 | Favicon | gốc repo: `favicon.ico` (16/32/48), `favicon-192.png`, `apple-touch-icon.png` (180) | **Phải vuông 1:1** — Google không hiện favicon lệch tỉ lệ trên trang kết quả. `assets/vnext/vnext-favicon-*.png` là 64×68 và 180×190 nên không dùng được. Dựng từ `assets/vnext/vnext-mark.png`, đệm cho vuông; bản apple-touch nền **trắng** vì iOS tô đen chỗ trong suốt |
@@ -93,13 +93,20 @@ Muốn giữ private thì chuyển sang Cloudflare Pages hoặc Vercel.
 
 | Mục | Vị trí | Việc cần làm |
 |---|---|---|
-| Form liên hệ | script cuối `index.html` | Nối form service — chưa cấu hình nơi nhận. Repo và site đều public: chỉ dùng dịch vụ cần ID công khai (vd. HubSpot portal/form ID), không đặt API key bí mật vào trang |
+| Form liên hệ | script cuối `index.html` | Gửi tới `<meta name="contact-endpoint">` (API của V-Brain), chỉ báo thành công khi máy chủ trả OK. ⚠️ API chưa cho phép origin `https://v-ai.jp` (preflight 403, đo 2026-12-25): thêm trước khi đưa lên |
 | 会社概要 | `#company` | Bổ sung 所在地・設立・代表者・電話番号 khi có thông tin chính thức |
 | Privacy policy | footer + form note | Trỏ `https://vnext.co.jp/privacy-policy.html` (chính sách cấp công ty). Chưa có văn bản 利用規約 riêng nên link ấy đã gỡ |
 
 ## Ảnh minh hoạ sản phẩm
 
-Ba card dùng `<picture>`: trình duyệt lấy WebP, `.png` là bản dự phòng.
+Trang đang dùng `assets/shot-{brain,kaimei,cad,protect}.webp` (800×500). Hero `assets/hero-platform.webp`
+(1536×1024) gồm 4 cảnh, mỗi cảnh cho thấy một sản phẩm **làm gì**. Ảnh **không có chữ**: tên, câu giải thích
+và logo ở giữa là HTML (`data-hero-cap`, `data-hero-mark`), đặt theo % của ảnh. Nền hero `#d6ecfc` phải khớp
+nền ảnh. Ảnh hero và 4 card do Codex vẽ (2026-12-25): đầu vào → AI → kết quả.
+Đừng thay bằng ảnh đẹp mà không nói được sản phẩm làm gì.
+Bốn ảnh card là 4 cảnh ấy vẽ lớn, cùng phong cách 3D; để trống góc trên trái cho nhãn. `shot-cad.webp` hiện cắt từ hero.
+
+Bản cũ (`assets/img/`): ba card dùng `<picture>`: trình duyệt lấy WebP, `.png` là bản dự phòng.
 
 | File | WebP | PNG |
 |---|---|---|
@@ -180,4 +187,4 @@ mọi phần tử `.reveal` hiện bình thường thay vì ẩn vĩnh viễn.
 ## Design tokens
 
 Navy `#0a2550` · Blue `#1e63d6` · V-Brain `#0a3d91` · V-Kaimei `#c2410c` ·
-CAD Check `#15803d` · Font: Noto Sans JP + Space Grotesk.
+Zumen-Agent `#15803d` · V-Protect `#6b4fc8` (tím nhạt `#8f78e6` cho hình) · Font: Noto Sans JP + Space Grotesk.
