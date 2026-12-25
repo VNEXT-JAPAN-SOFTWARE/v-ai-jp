@@ -102,8 +102,9 @@ Muốn giữ private thì chuyển sang Cloudflare Pages hoặc Vercel.
 Trang đang dùng `assets/shot-{brain,kaimei,cad,protect}.webp` (800×500). Hero `assets/hero-platform.webp`
 (1536×1024) gồm 4 cảnh, mỗi cảnh cho thấy một sản phẩm **làm gì**. Ảnh **không có chữ**: tên, câu giải thích
 và logo ở giữa là HTML (`data-hero-cap`, `data-hero-mark`), đặt theo % của ảnh. Nền hero `#d6ecfc` phải khớp
-nền ảnh. Ảnh hero và card V-Protect do Codex vẽ (2026-12-25), cùng phong cách 3 card kia: đầu vào → AI → kết quả.
+nền ảnh. Ảnh hero và 4 card do Codex vẽ (2026-12-25): đầu vào → AI → kết quả.
 Đừng thay bằng ảnh đẹp mà không nói được sản phẩm làm gì.
+Bốn ảnh card là 4 cảnh ấy vẽ lớn, cùng phong cách 3D; để trống góc trên trái cho nhãn. `shot-cad.webp` hiện cắt từ hero.
 
 Bản cũ (`assets/img/`): ba card dùng `<picture>`: trình duyệt lấy WebP, `.png` là bản dự phòng.
 
@@ -186,4 +187,4 @@ mọi phần tử `.reveal` hiện bình thường thay vì ẩn vĩnh viễn.
 ## Design tokens
 
 Navy `#0a2550` · Blue `#1e63d6` · V-Brain `#0a3d91` · V-Kaimei `#c2410c` ·
-Zumen-Agent `#15803d` · V-Protect `#a9420b` · Font: Noto Sans JP + Space Grotesk.
+Zumen-Agent `#15803d` · V-Protect `#6b4fc8` (tím nhạt `#8f78e6` cho hình) · Font: Noto Sans JP + Space Grotesk.
