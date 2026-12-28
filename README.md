@@ -26,8 +26,9 @@ Trang không còn dùng `assets/img/shot-*` và `assets/img/kaimei-diagnosis.web
 Theo cách các trang nền tảng nhiều sản phẩm đang làm (Linear, Attio, Harvey, Glean, Cohere):
 
 - **Hero là một bức tổng hợp**, không phải 4 cảnh rời: tranh in lụa (Codex vẽ, 2026-12-28) với mặt trời VNEXT AI ở giữa;
-  núi tài liệu = V-Brain, thác mã thành sông = V-Kaimei, cầu = Zumen-Agent, tường thành = V-Protect. Logo, khẩu hiệu và nhãn là
-  HTML đặt theo % và `cqw` của tranh. Không dùng ảnh người hay văn phòng: trông như ảnh AI làm sẵn.
+  núi tài liệu = V-Brain, thác mã = V-Kaimei, cầu = Zumen-Agent, tường thành = V-Protect. Logo, khẩu hiệu và nhãn là
+  HTML đặt theo % và `cqw` của tranh. Codex chỉ vẽ phong cảnh (webp trong suốt);
+  mặt trời, vòng sáng, sóng là SVG trong `index.html` để đúng tâm và cách đều. Không thêm ký hiệu nhỏ giải thích vào tranh: nhãn đã nói. Không dùng ảnh người hay văn phòng: trông như ảnh AI làm sẵn.
 - **Cảnh sản phẩm nằm ở từng sản phẩm bên dưới**, chạy một lần khi cuộn tới; nút 「自分で試す」 đổi sang demo bấm được.
   HTML mang sẵn trạng thái cuối nên không có JS vẫn đọc được; `main.js` lùi về đầu rồi mở từng bước theo `data-at`.
 - **Trang trắng, chữ mực, kẻ mảnh.** Màu sản phẩm chỉ ở khung demo, tab đang chọn và phần vừa thay đổi.
