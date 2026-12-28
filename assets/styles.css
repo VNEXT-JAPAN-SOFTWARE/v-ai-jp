@@ -25,22 +25,21 @@ h2{font-weight:700;font-size:clamp(28px,3.3vw,44px);line-height:1.4;letter-spaci
 .nav{display:flex;gap:26px;margin-left:auto;font-size:14px;color:var(--sub)}.nav a:hover{color:var(--ink)}
 .head .btn{min-height:40px;padding:0 18px;font-size:14px}
 
-/* ---- Hero: đoá hoa động học quanh VNEXT AI (src/hero3d.js → assets/hero3d.js). ---- */
+/* ---- Hero: một mặt bàn, bốn sản phẩm làm việc quanh VNEXT AI (src/hero3d.js → assets/hero3d.js). ---- */
 .hero{padding:44px 0 0;text-align:center;overflow-x:clip}
 .hero h1{font-weight:700;font-size:clamp(34px,4.5vw,62px);line-height:1.3;letter-spacing:-.02em}.hero h1 span{white-space:nowrap}
 .hero h1 b{font-weight:inherit;color:var(--c)}.hero h1 i{font-style:normal;color:#b9c0ca;margin:0 -.16em}
 .lead{margin:10px auto 0;font-size:18px;color:var(--sub)}
-.one{--d:min(590px,48vw);position:relative;isolation:isolate;display:grid;grid-template-columns:1fr var(--d) 1fr;grid-template-rows:1fr 1fr;column-gap:56px;margin-top:30px}
-#hero-canvas{position:absolute;left:50%;top:50%;translate:-50% -50%;width:calc(var(--d)*1.3);height:calc(var(--d)*1.3);pointer-events:none;z-index:-1}
-.disc{grid-area:1/2/3/3;position:relative;width:var(--d);height:var(--d);background:url(hero-still.webp) center/100% no-repeat}/* ảnh tĩnh khi không có JS hoặc WebGL */
+.one{--d:min(860px,66vw);position:relative;display:grid;grid-template-columns:1fr var(--d) 1fr;grid-template-rows:1fr 1fr;margin-top:-6px}
+.disc{grid-area:1/2/3/3;position:relative;width:var(--d);aspect-ratio:860/600;background:url(hero-still.webp) center/100% no-repeat}/* ảnh tĩnh khi không có JS hoặc WebGL */
 .js .disc{background:none}.js.flat .disc{background:url(hero-still.webp) center/100% no-repeat}
-.hit{position:absolute;width:50%;height:50%}.h-brain,.h-zumen{left:0}.h-kaimei,.h-protect{right:0}.h-brain,.h-kaimei{top:0}.h-zumen,.h-protect{bottom:0}
-.core{position:absolute;inset:34.8%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45em;font-size:calc(var(--d)*.039);pointer-events:none}
-.core img{width:3.9em}.core b{font:700 1.25em/1 Barlow,sans-serif;white-space:nowrap}
+#hero-canvas{grid-area:1/2/3/3;width:100%;height:100%;min-width:0;min-height:0;align-self:stretch}
+.hit{position:absolute;width:42%;height:48%}.h-brain,.h-protect{left:0}.h-kaimei,.h-zumen{right:0}.h-brain,.h-kaimei{top:0}.h-zumen,.h-protect{bottom:0}
 .room{position:relative}
 .room{transition:opacity .45s;align-self:center;display:grid;justify-items:start;text-align:left;line-height:1.5}
 .room b{font-size:34px;line-height:1.3;color:var(--c)}.room em{font:600 20px/1.4 Barlow,sans-serif}.room small{font-size:15px;color:var(--sub);white-space:nowrap}
-.r-brain,.r-zumen{grid-column:1;justify-items:end;text-align:right}.r-kaimei,.r-protect{grid-column:3}.r-brain,.r-kaimei{grid-row:1}.r-zumen,.r-protect{grid-row:2}
+.r-brain,.r-protect{grid-column:1;justify-items:end;text-align:right}.r-kaimei,.r-zumen{grid-column:3}.r-brain,.r-kaimei{grid-row:1}.r-zumen,.r-protect{grid-row:2}
+.one.live .room:not(.on){opacity:.38}
 .one:has(a[data-c]:hover) .room{opacity:.4}.one:has(a[data-c=brain]:hover) .r-brain,.one:has(a[data-c=kaimei]:hover) .r-kaimei,.one:has(a[data-c=zumen]:hover) .r-zumen,.one:has(a[data-c=protect]:hover) .r-protect{opacity:1}
 .acts{display:flex;justify-content:center;gap:12px;margin-top:38px}
 .still{margin-top:16px;font-size:13px;color:var(--sub);text-decoration:underline;text-underline-offset:3px}.still:hover{color:var(--ink)}
@@ -145,12 +144,13 @@ footer{background:var(--ink);color:#c3c9d3;border-top:1px solid #333a48;font-siz
 /* Hiện dần khi cuộn tới — chỉ khi có JS và không giảm chuyển động */
 .js .rise{opacity:0;transform:translateY(26px)}.js .rise.in{opacity:1;transform:none;transition:opacity .7s,transform .9s var(--ease)}
 
+@media (max-width:960px){.one{--d:56vw}.room small{white-space:normal}}
 @media (max-width:1100px){.room b{font-size:26px}.room em{font-size:17px}.room small{font-size:13px}}
 @media (max-width:1020px){.nav{display:none}.head .btn{margin-left:auto}.hero .stage{padding:32px}.prods .cols{grid-template-columns:1fr;margin-top:48px}.idx{display:none}.safe .grid,.contact .wrap{grid-template-columns:1fr;gap:40px}}
 @media (max-width:760px){
 .wrap{padding:0 20px}.hero{padding-top:28px}.hero h1{font-size:clamp(32px,9.6vw,44px)}.hero h1>span{display:block}.hero h1 .end{display:none}.lead{font-size:16px;margin-top:12px}
-.one{--d:min(72vw,400px);grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;gap:22px 20px;margin-top:22px}.disc{grid-area:1/1/2/3;justify-self:center}#hero-canvas{top:calc(var(--d)/2);}
-.room{justify-items:start!important;text-align:left!important;padding-top:12px;border-top:2px solid var(--c)}.r-brain,.r-zumen{grid-column:1}.r-kaimei,.r-protect{grid-column:2}.r-brain,.r-kaimei{grid-row:2}.r-zumen,.r-protect{grid-row:3}.room b{font-size:22px}.room small{white-space:normal}
+.one{--d:calc(100vw - 8px);grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;gap:18px 20px;margin-top:14px}.disc,#hero-canvas{grid-area:1/1/2/3;justify-self:center;width:var(--d);margin:0 -16px}#hero-canvas{height:auto;aspect-ratio:860/600}
+.room{justify-items:start!important;text-align:left!important;padding-top:12px;border-top:2px solid var(--c)}.r-brain,.r-protect{grid-column:1}.r-kaimei,.r-zumen{grid-column:2}.r-brain,.r-kaimei{grid-row:2}.r-zumen,.r-protect{grid-row:3}.room b{font-size:22px}.room small{white-space:normal}
 .panes,.two{grid-template-columns:1fr;min-height:0}.pane,.two>*{padding:18px}.pane+.pane,.two>*+*{border-left:0;border-top:1px solid var(--line)}.bar{padding:8px 14px}.bar span{font-size:13px}.hero h1 .end{display:none}.panes{grid-template-rows:auto 1fr}[data-c=protect] .panes,[data-c=kaimei] .panes{grid-template-rows:auto auto 1fr}[data-c=protect] .pane+.pane,[data-c=kaimei] .pane+.pane{order:-1;border:0;border-bottom:1px solid var(--line)}.flow text{font-size:18px}.flow .s{font-size:16px}
 .ask{min-height:5.2em}.src{font-size:12px}.paper{padding:16px 18px}.flow{max-height:none}.rank li{height:70px;padding:0 8px}
 .prods{padding-top:96px}.prod{padding-bottom:84px}.prod .stage{padding:16px;margin:24px -20px 0;border-radius:0}.seg{flex-wrap:wrap}.seg>span{width:100%}

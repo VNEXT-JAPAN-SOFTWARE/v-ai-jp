@@ -26,11 +26,12 @@ Trang không còn dùng `assets/img/shot-*` và `assets/img/kaimei-diagnosis.web
 
 Theo cách các trang nền tảng nhiều sản phẩm đang làm (Linear, Attio, Harvey, Glean, Cohere):
 
-- **Hero là một vật thể 3D duy nhất**: đoá hoa động học quanh VNEXT AI (ý tưởng và hình mẫu của Codex, dựng bằng Three.js + GSAP).
-  20 cánh giống hệt nhau, hình dạng tính bằng công thức trong vertex shader nên luôn tròn và đúng tâm. Màu gắn với vị trí: cánh quay
-  tới vùng nào thì thành màu sản phẩm ở đó. Không thêm icon hay mảnh rời; việc của từng sản phẩm nằm ở các cảnh ngay bên dưới.
+- **Hero kể một câu chuyện trên một mặt bàn 3D** (Three.js + GSAP, `src/hero3d.js`). Một hồ sơ đi một vòng quanh VNEXT AI:
+  V-Brain tìm đoạn trả lời trong tài liệu → V-Kaimei biến mã cũ thành sơ đồ → Zumen-Agent dựng cây cầu từ bản vẽ → V-Protect quét
+  mã, bắt dòng nguy hiểm. Vật thể phải là thứ sản phẩm thật sự làm việc với; màu vàng cam = phần AI đã làm. Một timeline GSAP giữ nhịp.
   `hero-still.webp` chỉ dùng khi không có JS/WebGL. Có nút dừng, đứng yên khi máy đặt giảm chuyển động.
-  Đã thử và bỏ: ảnh văn phòng, phong cảnh nhiều vật rời, ẩn dụ (sách, chùa, tường thành), mảnh giấy bật từng góc, nét khắc xoắn ốc.
+  Đã thử và bỏ: ảnh văn phòng, phong cảnh, ẩn dụ (sách, chùa, tường thành), mảnh giấy bật từng góc, nét khắc xoắn ốc, hoa kính (đẹp nhưng
+  không nói được sản phẩm làm gì).
 - **Cảnh sản phẩm nằm ở từng sản phẩm bên dưới**, chạy một lần khi cuộn tới; nút 「自分で試す」 đổi sang demo bấm được.
   HTML mang sẵn trạng thái cuối nên không có JS vẫn đọc được; `main.js` lùi về đầu rồi mở từng bước theo `data-at`.
 - **Trang trắng, chữ mực, kẻ mảnh.** Màu sản phẩm chỉ ở khung demo, tab đang chọn và phần vừa thay đổi.
