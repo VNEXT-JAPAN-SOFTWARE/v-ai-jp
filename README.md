@@ -12,7 +12,8 @@ Static HTML/CSS/JS thuần — không cần build, không dependency.
 index.html            Nội dung trang (JP)
 assets/styles.css     Token màu, bố cục, responsive
 assets/main.js        Cảnh chạy của từng sản phẩm, demo bấm được, form
-assets/hero-enterprise.webp  Đĩa giấy ở hero (bản nhỏ cho điện thoại: -m)
+assets/flow.js          Đường xoắn ốc ở hero (WebGL)
+assets/hero-ink.webp    Bản khắc trước/sau cho flow.js
 assets/bg-*.webp      Nền khung demo của 4 sản phẩm (Codex vẽ, 2026-12-28)
 assets/brand/*.svg    Logo 4 sản phẩm
 assets/img/og-image.png  Ảnh chia sẻ 1200×630
@@ -25,16 +26,12 @@ Trang không còn dùng `assets/img/shot-*` và `assets/img/kaimei-diagnosis.web
 
 Theo cách các trang nền tảng nhiều sản phẩm đang làm (Linear, Attio, Harvey, Glean, Cohere):
 
-- **Hero là một vật thể duy nhất**: đĩa giấy cắt lớp (Codex vẽ, 2026-12-28), bốn phần tư bằng nhau = bốn sản phẩm, tâm = VNEXT AI.
+- **Hero là một đường xoắn ốc duy nhất**, bắt đầu từ VNEXT AI ở tâm và vẽ nên cả bốn sản phẩm bằng độ đậm nhạt của nét, theo cách
+  Claude Mellan khắc năm 1649. `flow.js` là một shader WebGL: đường chảy ra ngoài liên tục, kết quả của AI (màu vàng) hiện theo một
+  làn sóng lan từ tâm ở cả bốn phần cùng lúc. `hero-ink.webp`: trên = trước khi AI làm, dưới = sau; trái = màu mực, phải = độ đậm.
+  `hero-still.webp` chỉ dùng khi không có JS hoặc WebGL. Có nút dừng, đứng yên khi máy đặt giảm chuyển động.
   Mỗi phần vẽ đúng thứ sản phẩm làm việc với: tài liệu và câu trả lời, máy cũ và sơ đồ, bản vẽ CAD, mã nguồn dưới kính lúp.
-  Màu vàng chỉ dùng cho phần AI đã làm. Đừng quay lại ẩn dụ (sách, chùa, tường thành): khách không đoán ra sản phẩm.
-  **Chuyển động:** `hero-enterprise.webp` là nền *trước khi AI làm*; `hero-parts.webp` là atlas các mảnh giấy rời (bong bóng, mũi tên, ô sơ đồ,
-  con trỏ, kính lúp…), đặt theo % trong từng `.quad`. CSS mang sẵn trạng thái cuối, `ACTS` trong `main.js` lùi về đầu rồi diễn lần lượt
-  bốn phần, nghỉ 5 giây rồi lặp. Tự dừng khi ra khỏi màn hình, có nút dừng, tắt hẳn khi máy đặt giảm chuyển động.
-  Thay ảnh thì phải thay cả hai file cùng lúc.
-  CSS cắt đường tròn, tâm và đường chia nên luôn đúng hình học; chữ là HTML. Đã thử và bỏ: ảnh người/văn phòng (trông như ảnh AI làm sẵn),
-  phong cảnh nhiều vật rời (lẻ tẻ, lệch), ký hiệu nhỏ và đường nối (khó hiểu). Phép thử khi thay ảnh: thu nhỏ vẫn thấy VNEXT AI là tâm;
-  ảnh xám vẫn đếm được bốn phần; hai cặp nhãn thẳng hàng.
+  Đã thử và bỏ: ảnh người/văn phòng, phong cảnh nhiều vật rời, ẩn dụ (sách, chùa, tường thành), mảnh giấy bật lên từng góc một (rời rạc).
 - **Cảnh sản phẩm nằm ở từng sản phẩm bên dưới**, chạy một lần khi cuộn tới; nút 「自分で試す」 đổi sang demo bấm được.
   HTML mang sẵn trạng thái cuối nên không có JS vẫn đọc được; `main.js` lùi về đầu rồi mở từng bước theo `data-at`.
 - **Trang trắng, chữ mực, kẻ mảnh.** Màu sản phẩm chỉ ở khung demo, tab đang chọn và phần vừa thay đổi.
