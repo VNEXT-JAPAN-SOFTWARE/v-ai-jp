@@ -12,7 +12,7 @@ Static HTML/CSS/JS thuần — không cần build, không dependency.
 index.html            Nội dung trang (JP)
 assets/styles.css     Token màu, bố cục, responsive
 assets/main.js        Cảnh chạy của từng sản phẩm, demo bấm được, form
-assets/hero-enterprise.webp  Tranh hero
+assets/hero-enterprise.webp  Tranh hero (bản dọc cho điện thoại: -m)
 assets/bg-*.webp      Nền khung demo của 4 sản phẩm (Codex vẽ, 2026-12-28)
 assets/brand/*.svg    Logo 4 sản phẩm
 assets/img/og-image.png  Ảnh chia sẻ 1200×630
