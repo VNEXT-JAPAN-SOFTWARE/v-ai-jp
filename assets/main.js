@@ -5,19 +5,41 @@
 
   addEventListener("scroll", () => $(".head").classList.toggle("off", scrollY > 8), { passive: true });
 
-  /* ---- Hero: 4 cảnh. HTML mang sẵn trạng thái CUỐI; chạy cảnh = lùi về đầu rồi mở từng bước. ---- */
-  const hero = $(".hero"), tabs = $$('.tabs [role="tab"]'), scenes = $$(".scene"), bgs = $$(".hero .bg"), verbs = $$(".hero h1 b"), pause = $("#pause");
-  const HOLD = 3200;
-  let now = 0, run = 0, auto = !calm, visible = true;
-  const waitVisible = async id => { while (!visible && id === run) await new Promise(r => setTimeout(r, 200)); };
-  const sleep = async (ms, id) => { await new Promise(r => setTimeout(r, ms)); await waitVisible(id); return id === run; };
-
-  function show(i) {
-    now = i;
-    tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === i)); t.tabIndex = k === i ? 0 : -1; t.classList.remove("run"); });
-    [scenes, bgs, verbs].forEach(l => l.forEach((e, k) => e.classList.toggle("on", k === i)));
-    hero.dataset.c = scenes[i].dataset.c;
+  /* ---- Hero: video chồng lên ảnh tĩnh, bắt đầu đúng khung của ảnh nên không giật. Lỗi hoặc giảm chuyển động thì còn ảnh. ---- */
+  const film = $("#film"), still = $("#still"), one = $("#flow");
+  if (film && !calm && !navigator.connection?.saveData) {
+    const STILL_AT = 10.4;
+    const STEPS = [[2.7, "brain"], [4.9, "kaimei"], [7.2, "zumen"], [10.6, "protect"]];
+    let stopped = false, seen = true, started = false;
+    const light = () => {
+      const now = stopped ? undefined : STEPS.find(([end]) => film.currentTime < end)?.[1];
+      one.classList.toggle("live", !!now);
+      $$(".room", one).forEach(r => r.classList.toggle("on", r.dataset.c === now));
+    };
+    const sync = () => { if (!stopped && seen && !document.hidden) film.play().catch(() => {}); else film.pause(); };
+    film.addEventListener("loadedmetadata", () => { film.currentTime = STILL_AT; });
+    film.addEventListener("playing", () => {
+      if (started) return;
+      started = true; film.classList.add("go"); still.hidden = false;
+    });
+    film.addEventListener("timeupdate", () => { if (started) light(); });
+    still.addEventListener("click", () => {
+      stopped = !stopped;
+      still.textContent = stopped ? "動きを再開する" : "動きを止める";
+      sync(); light();
+    });
+    const load = () => {
+      film.hidden = false;
+      film.src = matchMedia("(max-width:760px)").matches ? "assets/hero-m.mp4" : "assets/hero.mp4";
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(film.parentElement);
+      document.addEventListener("visibilitychange", sync);
+    };
+    if (document.readyState === "complete") load(); else addEventListener("load", load, { once: true });
   }
+
+  /* ---- Cảnh chạy của từng sản phẩm. HTML mang sẵn trạng thái CUỐI; chạy = lùi về đầu rồi mở từng bước. ---- */
+  const runs = new Map();
+  const sleep = async (ms, sc, id) => { await new Promise(r => setTimeout(r, ms)); return runs.get(sc) === id; };
   function finish(sc) {
     $$(".off", sc).forEach(e => e.classList.remove("off"));
     $$("[data-late]", sc).forEach(e => e.classList.remove(e.dataset.late));
@@ -25,48 +47,39 @@
     const ask = $(".ask", sc);
     if (ask) { ask.textContent = ask.dataset.text; ask.classList.remove("typing"); }
   }
-  async function play(i) {
-    const id = ++run, sc = scenes[i];
-    scenes.forEach(finish);
-    show(i);
-    if (calm) return;
-    const parts = $$("[data-at]", sc), last = Math.max(...parts.map(p => +p.dataset.at)), ask = $(".ask", sc), text = ask ? ask.dataset.text : "";
-    const total = 500 + text.length * 55 + last * 800 + HOLD;
-    parts.forEach(p => p.classList.add("off"));
+  function rewind(sc) {
+    $$("[data-at]", sc).forEach(p => p.classList.add("off"));
     $$("[data-late]", sc).forEach(e => e.classList.add(e.dataset.late));
     $$("[data-swap]", sc).forEach(e => { e.textContent = e.dataset.from; });
+    const ask = $(".ask", sc);
     if (ask) { ask.textContent = ""; ask.classList.add("typing"); }
-    if (auto) { tabs[i].style.setProperty("--dur", total + "ms"); void tabs[i].offsetWidth; tabs[i].classList.add("run"); }
-    if (!await sleep(500, id)) return;
-    for (let n = 1; n <= text.length; n++) { ask.textContent = text.slice(0, n); if (!await sleep(55, id)) return; }
+  }
+  async function play(sc) {
+    const id = (runs.get(sc) || 0) + 1; runs.set(sc, id);
+    finish(sc);
+    if (calm) return;
+    const parts = $$("[data-at]", sc), last = Math.max(...parts.map(p => +p.dataset.at)), ask = $(".ask", sc), text = ask ? ask.dataset.text : "";
+    rewind(sc);
+    if (!await sleep(500, sc, id)) return;
+    for (let n = 1; n <= text.length; n++) { ask.textContent = text.slice(0, n); if (!await sleep(50, sc, id)) return; }
     ask?.classList.remove("typing");
     for (let k = 1; k <= last; k++) {
       parts.filter(p => +p.dataset.at === k).forEach(p => p.classList.remove("off"));
-      $$(`[data-when="${k}"]`, sc).forEach(e => {
-        if (e.dataset.late) e.classList.remove(e.dataset.late);
-        $$("[data-swap]", e).forEach(t => { t.textContent = t.dataset.to; });
-      });
-      if (!await sleep(800, id)) return;
+      $$(`[data-when="${k}"]`, sc).forEach(e => { e.classList.remove(e.dataset.late); $$("[data-swap]", e).forEach(t => { t.textContent = t.dataset.to; }); });
+      if (!await sleep(800, sc, id)) return;
     }
-    if (!auto || !await sleep(HOLD, id)) return;
-    /* Chạy hết một lượt rồi đứng yên ở cảnh đầu, không lặp vô hạn. */
-    if (i < scenes.length - 1) play(i + 1); else { stop(); show(0); }
   }
-  function stop() { auto = false; pause.textContent = "もう一度再生"; tabs.forEach(t => t.classList.remove("run")); }
-  tabs.forEach((t, i) => {
-    t.addEventListener("click", () => { stop(); play(i); });
-    t.addEventListener("keydown", e => {
-      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (!d) return;
-      e.preventDefault(); const n = (i + d + tabs.length) % tabs.length; tabs[n].focus(); stop(); play(n);
-    });
-  });
-  pause.addEventListener("click", () => {
-    if (auto) { run++; finish(scenes[now]); stop(); } else { auto = !calm; pause.textContent = "止める"; play(calm ? now : 0); }
-  });
-  if (calm) pause.hidden = true;
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: .15 }).observe($(".hero .stage"));
-  play(0);
+  const scenes = $$(".prod .scene");
+  if (!calm) {
+    const enter = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { enter.unobserve(e.target); play(e.target); } }), { rootMargin: "-35% 0px -35% 0px" });
+    scenes.forEach(sc => { rewind(sc); enter.observe(sc); });
+  }
+  $$(".mode button").forEach(b => b.addEventListener("click", () => {
+    const art = b.closest(".prod"), sc = $(".scene", art), see = b.dataset.mode === "see";
+    $$(".mode button", art).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    sc.hidden = !see; $(".try", art).hidden = see;
+    if (see) play(sc);
+  }));
 
   /* ---- Mục lục dính ---- */
   const links = $$(".idx a");

@@ -1,0 +1,31 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Barlow:wght@600;700&family=JetBrains+Mono:wght@500&display=block">
+<style>*{box-sizing:border-box;margin:0}body{font-family:'Noto Sans JP';color:#12151d;background:transparent;width:1400px}.c{position:relative;overflow:hidden;margin-bottom:40px;background:#fff}
+.d{background:#10131c;color:#dfe5f2}h3{font-size:30px;font-weight:700}.s{color:#7b8494;font-size:30px}pre{font:500 36px/1.75 'JetBrains Mono';margin:0}.b{height:18px;border-radius:9px;background:#dfe3ea;margin:24px 0}
+.bar{display:flex;gap:11px;align-items:center;height:62px;padding:0 28px;font:600 21px Barlow;color:#8b95a8;border-bottom:1.5px solid #232938}.bar i{width:14px;height:14px;border-radius:50%;background:#343b4d}</style>
+<div class="c" id="doc" style="width:900px;height:1100px;padding:64px 66px"><p class="s">2016年9月12日　議事録</p><h3 style="font-size:58px;margin:10px 0 36px">みなと橋 設計変更協議</h3><div class="b" style="width:94%"></div><div class="b" style="width:88%"></div><div class="b" style="width:60%"></div><p style="font-size:43px;line-height:1.9;margin:40px 0;font-weight:500;white-space:nowrap">海岸から近く、支承に腐食がある。<br>手間の少ないゴム支承に変更する。</p><div class="b" style="width:92%"></div><div class="b" style="width:84%"></div><div class="b" style="width:90%"></div><div class="b" style="width:42%"></div></div>
+<div class="c" id="ans" style="width:980px;height:560px;padding:50px 54px"><p style="font-size:36px;color:#5d6675;font-weight:500">なぜゴム支承に決まったのですか？</p><p style="font-size:52px;line-height:1.6;font-weight:700;margin:22px 0 32px">塩害で腐食が進み、交換の手間が少ないゴム支承に。</p><span style="display:inline-block;font-size:33px;font-weight:700;color:#1b55c4;background:#e6eefc;border-radius:12px;padding:13px 22px">出典　設計変更協議 議事録 p.3</span></div>
+<div class="c d" id="cob" style="width:940px;height:860px"><div class="bar"><i></i><i></i><i></i><span style="margin-left:10px">ORDER01.cbl</span></div><pre style="padding:34px 40px;line-height:1.92;color:#aeb8cc"><span style="color:#ff9d4d">PROCEDURE DIVISION</span>.
+  PERFORM READ-ORDER
+  <span style="color:#ff9d4d">IF</span> STOCK-QTY < ORDER-QTY
+    PERFORM BACK-ORDER
+  <span style="color:#ff9d4d">ELSE</span>
+    PERFORM ALLOCATE-STOCK
+  <span style="color:#ff9d4d">END-IF</span>
+  PERFORM WRITE-SLIP
+  <span style="color:#ff9d4d">STOP RUN</span>.</pre></div>
+<div class="c" id="n1" style="width:420px;height:150px;display:grid;place-items:center"><h3 style="font-size:54px">受注を読む</h3></div>
+<div class="c" id="n2" style="width:420px;height:150px;display:grid;place-items:center"><h3 style="font-size:54px">在庫は足りる？</h3></div>
+<div class="c" id="n3" style="width:420px;height:150px;display:grid;place-items:center"><h3 style="font-size:54px">取り寄せ</h3></div>
+<div class="c" id="n4" style="width:420px;height:150px;display:grid;place-items:center"><h3 style="font-size:54px">引き当て</h3></div>
+<div class="c" id="n5" style="width:420px;height:150px;display:grid;place-items:center"><h3 style="font-size:54px">伝票を出す</h3></div>
+<div class="c" id="cad" style="width:1300px;height:1300px;background:#0d2a22"><svg viewBox="0 0 1300 1300" width="1300" height="1300" fill="none" stroke="#8fd8bb"><defs><pattern id="g" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M52 0H0V52" stroke="#1d4a3c" stroke-width="1.6"/></pattern></defs><rect width="1300" height="1300" fill="url(#g)" stroke="none"/><rect x="40" y="40" width="1220" height="1220" stroke-width="2.5" opacity=".6"/><g stroke-width="2.6"><path d="M150 1010H1150M150 985V1035M1150 985V1035M150 1010l22-8v16zM1150 1010l-22-8v16z"/><path d="M150 460V970M1150 460V970" stroke-dasharray="14 12" opacity=".55"/><path d="M90 640H1210" stroke-dasharray="40 10 8 10" opacity=".5"/></g><g fill="#c9f2e2" stroke="none" font-family="Barlow" font-weight="600"><text x="560" y="980" font-size="58">48.0 m</text><text x="84" y="124" font-size="60" font-family="Noto Sans JP" font-weight="700">みなと橋　側面図</text><text x="84" y="182" font-size="38" font-family="Noto Sans JP" opacity=".7">縮尺 1:200　Rev.2</text></g><g stroke-width="2.2" opacity=".75"><path d="M820 1090H1210V1222H820zM820 1134H1210M820 1178H1210M960 1090V1222"/></g><g fill="#c9f2e2" stroke="none" font-family="Noto Sans JP" font-size="24"><text x="838" y="1121">形式</text><text x="980" y="1121">アーチ橋</text><text x="838" y="1165">延長</text><text x="980" y="1165">48.0 m</text><text x="838" y="1209">基準</text><text x="980" y="1209">第4.2条</text></g></svg></div>
+<div class="c d" id="sec" style="width:1040px;height:820px"><div class="bar"><i></i><i></i><i></i><span style="margin-left:10px">userController.js</span></div><pre style="padding:34px 40px;line-height:2.02;color:#aeb8cc"><span style="color:#a994ff">const</span> id = req.query.id;
+<span style="color:#a994ff">if</span> (!id) {
+  <span style="color:#a994ff">return</span> badRequest(res);
+}
+<span style="color:#a994ff">const</span> sql = `SELECT * FROM users
+  WHERE id = '${id}'`;
+<span style="color:#a994ff">const</span> user = <span style="color:#a994ff">await</span> db.query(sql);
+res.json(user);</pre></div>
+<div class="c" id="rank" style="width:900px;height:640px;padding:44px 48px"><h3 style="margin-bottom:20px;font-size:46px">直す順番</h3><style>.r{display:grid;grid-template-columns:104px 1fr;align-items:center;height:116px;border-top:2px solid #e8ebf0;font-size:44px;font-weight:500}.r b{font:700 50px Barlow;color:#8b93a3}</style><div class="r"><b style="color:#6b4fc8">P0</b>SQLインジェクション</div><div class="r"><b>P1</b>認証なしの管理画面</div><div class="r"><b>P2</b>古いライブラリ</div><div class="r"><b>P3</b>エラー文の漏れ</div></div>
+</html>

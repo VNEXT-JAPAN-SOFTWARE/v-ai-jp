@@ -11,7 +11,10 @@ Static HTML/CSS/JS thuần — không cần build, không dependency.
 ```
 index.html            Nội dung trang (JP)
 assets/styles.css     Token màu, bố cục, responsive
-assets/main.js        Cảnh chạy ở hero, demo bấm được, form
+assets/main.js        Cảnh chạy của từng sản phẩm, demo bấm được, form
+src/hero/             Nguồn hero 3D (Blender)
+assets/hero-still*.webp  Ảnh hero, máy bàn và điện thoại
+assets/hero*.mp4         Hero chuyển động (12 giây, lặp), chồng lên ảnh hero
 assets/bg-*.webp      Nền khung demo của 4 sản phẩm (Codex vẽ, 2026-12-28)
 assets/brand/*.svg    Logo 4 sản phẩm
 assets/img/og-image.png  Ảnh chia sẻ 1200×630
@@ -24,12 +27,36 @@ Trang không còn dùng `assets/img/shot-*` và `assets/img/kaimei-diagnosis.web
 
 Theo cách các trang nền tảng nhiều sản phẩm đang làm (Linear, Attio, Harvey, Glean, Cohere):
 
-- **Hero cho thấy sản phẩm đang làm việc.** Một cửa sổ, 4 cảnh HTML thật. HTML mang sẵn trạng thái cuối nên không có JS
-  vẫn đọc được; `main.js` lùi về đầu rồi mở từng bước theo `data-at`. Chạy đúng một lượt rồi dừng, bấm tab là ngừng tự chạy.
+- **Hero dựng bằng Blender (Cycles)**, nguồn ở `src/hero/`: bốn tấm kính mang giao diện thật của bốn sản phẩm trên một bệ, VNEXT AI ở tâm
+  nối sáng tới từng tấm. Giao diện trên kính là HTML (`ui.html`) chụp thành ảnh rồi dán lên. Nhãn sản phẩm là HTML ở bốn góc trống.
+  Đã thử và bỏ: ảnh văn phòng, phong cảnh, ẩn dụ (sách, chùa, tường thành), giấy cắt, nét khắc, hoa kính, khối 3D dựng trong trình
+  duyệt (trông như nhựa vì thiếu ánh sáng thật).
+- **Cảnh sản phẩm nằm ở từng sản phẩm bên dưới**, chạy một lần khi cuộn tới; nút 「自分で試す」 đổi sang demo bấm được.
+  HTML mang sẵn trạng thái cuối nên không có JS vẫn đọc được; `main.js` lùi về đầu rồi mở từng bước theo `data-at`.
 - **Trang trắng, chữ mực, kẻ mảnh.** Màu sản phẩm chỉ ở khung demo, tab đang chọn và phần vừa thay đổi.
 - **Demo bấm được** cho cả 4 sản phẩm: đổi người hỏi, chọn ô sơ đồ ra dòng nguồn, thử lệnh sửa bản vẽ, xem bản sửa mã.
 - Không card pastel, không nút phát sáng, không demo lặp vô hạn, không nhãn tiếng Anh in hoa trên tiêu đề.
 - `prefers-reduced-motion`: hiện luôn trạng thái cuối.
+
+### Sửa hero 3D
+
+```bash
+pip install bpy pillow numpy                  # Blender dạng thư viện, Python 3.13
+node src/hero/shot.js && node src/hero/mark.js   # cần Playwright; chụp giao diện và logo ra PNG
+python src/hero/scene.py /tmp/f 2000 64 208 209 1   # <đầu ra> <rộng> <mẫu> <khung đầu> <khung cuối> <bước>
+python src/hero/comp.py /tmp/f208.png still.png     # ghép lên nền trắng
+
+# Bản chuyển động: 240 khung, 20 khung/giây, khoảng 1,5 giờ trên CPU 4 nhân
+python src/hero/scene.py /tmp/f 1200 20 0 240 1
+for i in $(seq -f %03g 0 239); do python src/hero/comp.py /tmp/f$i.png /tmp/c$i.png; done
+ffmpeg -framerate 20 -i /tmp/c%03d.png -vf "scale=out_color_matrix=bt709:out_range=tv" -c:v libx264 -crf 21 \
+  -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart assets/hero.mp4
+```
+
+Bản điện thoại `hero-m.mp4` là cùng khung hình, thu về 800×488. Đổi nhịp trong `scene.py` thì sửa luôn `STEPS` và `STILL_AT`
+trong `assets/main.js` (mốc sáng tên sản phẩm, và khung trùng với ảnh tĩnh).
+
+Phần còn lại của trang vẫn là HTML/CSS/JS thuần, không cần build.
 
 ## Logo
 
