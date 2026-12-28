@@ -12,8 +12,8 @@ Static HTML/CSS/JS thuần — không cần build, không dependency.
 index.html            Nội dung trang (JP)
 assets/styles.css     Token màu, bố cục, responsive
 assets/main.js        Cảnh chạy của từng sản phẩm, demo bấm được, form
-assets/flow.js          Đường xoắn ốc ở hero (WebGL)
-assets/hero-ink.webp    Bản khắc trước/sau cho flow.js
+src/hero3d.js         Nguồn của hero 3D
+assets/hero3d.js      Bản đóng gói (Three.js, GSAP), sinh từ src/, không sửa tay
 assets/bg-*.webp      Nền khung demo của 4 sản phẩm (Codex vẽ, 2026-12-28)
 assets/brand/*.svg    Logo 4 sản phẩm
 assets/img/og-image.png  Ảnh chia sẻ 1200×630
@@ -26,18 +26,27 @@ Trang không còn dùng `assets/img/shot-*` và `assets/img/kaimei-diagnosis.web
 
 Theo cách các trang nền tảng nhiều sản phẩm đang làm (Linear, Attio, Harvey, Glean, Cohere):
 
-- **Hero là một đường xoắn ốc duy nhất**, bắt đầu từ VNEXT AI ở tâm và vẽ nên cả bốn sản phẩm bằng độ đậm nhạt của nét, theo cách
-  Claude Mellan khắc năm 1649. `flow.js` là một shader WebGL: đường chảy ra ngoài liên tục, kết quả của AI (màu vàng) hiện theo một
-  làn sóng lan từ tâm ở cả bốn phần cùng lúc. `hero-ink.webp`: trên = trước khi AI làm, dưới = sau; trái = màu mực, phải = độ đậm.
-  `hero-still.webp` chỉ dùng khi không có JS hoặc WebGL. Có nút dừng, đứng yên khi máy đặt giảm chuyển động.
-  Mỗi phần vẽ đúng thứ sản phẩm làm việc với: tài liệu và câu trả lời, máy cũ và sơ đồ, bản vẽ CAD, mã nguồn dưới kính lúp.
-  Đã thử và bỏ: ảnh người/văn phòng, phong cảnh nhiều vật rời, ẩn dụ (sách, chùa, tường thành), mảnh giấy bật lên từng góc một (rời rạc).
+- **Hero là một vật thể 3D duy nhất**: đoá hoa động học quanh VNEXT AI (ý tưởng và hình mẫu của Codex, dựng bằng Three.js + GSAP).
+  28 cánh giống hệt nhau, hình dạng tính bằng công thức trong vertex shader nên luôn tròn và đúng tâm. Màu gắn với vị trí: cánh quay
+  tới vùng nào thì thành màu sản phẩm ở đó. Không thêm icon hay mảnh rời; việc của từng sản phẩm nằm ở các cảnh ngay bên dưới.
+  `hero-still.webp` chỉ dùng khi không có JS/WebGL. Có nút dừng, đứng yên khi máy đặt giảm chuyển động.
+  Đã thử và bỏ: ảnh văn phòng, phong cảnh nhiều vật rời, ẩn dụ (sách, chùa, tường thành), mảnh giấy bật từng góc, nét khắc xoắn ốc.
 - **Cảnh sản phẩm nằm ở từng sản phẩm bên dưới**, chạy một lần khi cuộn tới; nút 「自分で試す」 đổi sang demo bấm được.
   HTML mang sẵn trạng thái cuối nên không có JS vẫn đọc được; `main.js` lùi về đầu rồi mở từng bước theo `data-at`.
 - **Trang trắng, chữ mực, kẻ mảnh.** Màu sản phẩm chỉ ở khung demo, tab đang chọn và phần vừa thay đổi.
 - **Demo bấm được** cho cả 4 sản phẩm: đổi người hỏi, chọn ô sơ đồ ra dòng nguồn, thử lệnh sửa bản vẽ, xem bản sửa mã.
 - Không card pastel, không nút phát sáng, không demo lặp vô hạn, không nhãn tiếng Anh in hoa trên tiêu đề.
 - `prefers-reduced-motion`: hiện luôn trạng thái cuối.
+
+### Sửa hero 3D
+
+```bash
+mkdir -p /tmp/hero && cd /tmp/hero && npm init -y && npm i three@0.188.0 gsap@3.15.1 esbuild
+cp <repo>/src/hero3d.js . && npx esbuild hero3d.js --bundle --minify --format=iife --target=es2020 \
+  --legal-comments=eof --outfile=<repo>/assets/hero3d.js
+```
+
+Phần còn lại của trang vẫn là HTML/CSS/JS thuần, không cần build.
 
 ## Logo
 
