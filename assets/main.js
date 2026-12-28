@@ -100,6 +100,15 @@
     });
   }));
 
+  /* ---- V-Kaimei: ô trong sơ đồ → dòng nguồn ---- */
+  const SAY = { 1: "受注データを1件読み込んでいます。", 2: "在庫数が受注数より少ないかを調べ、処理を分けています。", 3: "足りないときは、取り寄せとして登録します。", 5: "足りるときは、在庫を受注に割り当てます。", 7: "最後に、出荷の伝票を書き出します。" };
+  $$("[data-l]").forEach(b => b.addEventListener("click", () => {
+    const n = +b.dataset.l, line = document.createElement("b");
+    $$("[data-l]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    $$("#kaimei-src li").forEach((li, k) => li.classList.toggle("hot", k === n));
+    line.textContent = `${n + 1}行目`; $("#kaimei-say").replaceChildren(line, SAY[n]);
+  }));
+
   /* ---- Zumen-Agent: 原本 → 下書き → 承認済み ---- */
   const zd = $("#zumen-demo"), go = $("#zumen-go"), verdict = $("#zumen-v");
   const STEPS = [

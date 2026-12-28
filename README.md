@@ -9,24 +9,37 @@ Static HTML/CSS/JS thuần — không cần build, không dependency.
 ## Cấu trúc
 
 ```
-index.html          Toàn bộ nội dung trang (JP)
-assets/styles.css   Design tokens + layout + responsive
-assets/main.js      Mobile nav, scroll reveal, form handler
-assets/vnext/       Logo chính chủ VNEXT (copy từ skill vnext-ui)
-assets/i18n.js      Từ điển 3 ngôn ngữ
-assets/img/         Ảnh minh hoạ 3 sản phẩm (webp + png)
+index.html            Nội dung trang (JP)
+assets/styles.css     Token màu, bố cục, responsive
+assets/main.js        Cảnh chạy ở hero, demo bấm được, form
+assets/bg-*.webp      Nền khung demo của 4 sản phẩm (Codex vẽ, 2026-12-28)
+assets/brand/*.svg    Logo 4 sản phẩm
+assets/img/og-image.png  Ảnh chia sẻ 1200×630
+assets/i18n.js        Từ điển cũ, không nạp; giữ làm nguồn câu chữ
 ```
+
+Trang không còn dùng `assets/img/shot-*` và `assets/img/kaimei-diagnosis.webp`.
+
+## Cách trang này được thiết kế (2026-12-28)
+
+Theo cách các trang nền tảng nhiều sản phẩm đang làm (Linear, Attio, Harvey, Glean, Cohere):
+
+- **Hero cho thấy sản phẩm đang làm việc.** Một cửa sổ, 4 cảnh HTML thật. HTML mang sẵn trạng thái cuối nên không có JS
+  vẫn đọc được; `main.js` lùi về đầu rồi mở từng bước theo `data-at`. Chạy đúng một lượt rồi dừng, bấm tab là ngừng tự chạy.
+- **Trang trắng, chữ mực, kẻ mảnh.** Màu sản phẩm chỉ ở khung demo, tab đang chọn và phần vừa thay đổi.
+- **Demo bấm được** cho cả 4 sản phẩm: đổi người hỏi, chọn ô sơ đồ ra dòng nguồn, thử lệnh sửa bản vẽ, xem bản sửa mã.
+- Không card pastel, không nút phát sáng, không demo lặp vô hạn, không nhãn tiếng Anh in hoa trên tiêu đề.
+- `prefers-reduced-motion`: hiện luôn trạng thái cuối.
 
 ## Logo
 
 Header và footer dùng logo chính chủ từ skill `vnext-ui`, không vẽ lại:
 
-- Header (nền sáng): `vnext-logo-horizontal.svg`, cao 28px
+- Header (nền sáng): `vnext-logo-horizontal.svg`, cao 28px, kèm chữ V-AI
 - Footer (nền tối): `vnext-logo-horizontal-light.svg`, cao 26px
 - Favicon: `vnext-favicon-64.png` / `vnext-favicon-180.png`
 
-Slogan **Beyond IT, for a Better Tomorrow** đặt ngay dưới logo (xếp dọc) để
-tiết kiệm bề ngang cho thanh điều hướng; ẩn ở màn hình ≤ 1180px. Luật dùng logo: xem `references/logo.md` của skill —
+Slogan **Beyond IT, for a Better Tomorrow** chỉ đặt ở footer. Luật dùng logo: xem `references/logo.md` của skill —
 giữ tỉ lệ (`height` + `width:auto`), không viền, không đổ bóng, không đổi màu.
 
 ## Chạy local
@@ -69,7 +82,7 @@ hướng ngược về chính trang này, và Google nhận hai tín hiệu trá
 | Thứ | Ở đâu | Ghi chú |
 |---|---|---|
 | `title`, `description` | `<head>` | Có chữ **V-AI** — chính tên miền, mà trước đó không xuất hiện lần nào trên trang |
-| Ảnh xem trước | `assets/img/og-image.png` | 1200×630 PNG. Đừng dùng `hero-platform.webp`: WebP không hiện được ở mọi bot xem trước, và nó khác cỡ đã khai. Có ảnh hero 4 sản phẩm bên trong: đổi hero hay khẩu hiệu thì dựng lại ảnh này |
+| Ảnh xem trước | `assets/img/og-image.png` | 1200×630 PNG. Đổi khẩu hiệu hay danh sách sản phẩm thì dựng lại ảnh này |
 | Dữ liệu có cấu trúc | `<script type="application/ld+json">` | `Organization` · `WebSite` · `WebPage` · 4 `SoftwareApplication`. `@id` của V-Brain và V-Kaimei trùng `@id` trong prerender của hai site ấy để Google nối thành một thực thể. **Chỉ khai điều có thật** — không bịa địa chỉ, giá, hồ sơ mạng xã hội |
 | Heading | thân trang | 1 `h1` (khẩu hiệu); tên 3 sản phẩm là `h3`; khối `#products` có một `h2` ẩn khỏi mắt |
 | `robots.txt`, `sitemap.xml` | gốc repo | Một URL duy nhất; không khai `lastmod` vì trang đổi theo mỗi lần sửa |
@@ -79,8 +92,6 @@ hướng ngược về chính trang này, và Google nhận hai tín hiệu trá
 CLS giữ 0,044. Hai việc làm nên con số ấy:
 - Font Google tải **không chặn lượt vẽ đầu** (`media="print"` + `onload`, kèm `<noscript>`). File CSS
   của nó 119 KB và từng chặn vẽ ~1,5 s. Đừng trả nó về `rel="stylesheet"` trần.
-- `assets/hero-platform.webp` (phần tử LCP) nén lại WebP q76: 432 → 191 KB, cùng cỡ 1376×768.
-  So pixel với bản cũ: không khác ở ngưỡng nhìn thấy được.
 
 Thêm một khối mới có tiêu đề thì dùng thẻ heading thật (`h2`/`h3` kèm
 `style="margin:0;font:…"`), đừng dùng `<div>` to chữ — với bot, `<div>` không
@@ -96,35 +107,6 @@ Muốn giữ private thì chuyển sang Cloudflare Pages hoặc Vercel.
 | Form liên hệ | script cuối `index.html` | Gửi tới `<meta name="contact-endpoint">` (API của V-Brain), chỉ báo thành công khi máy chủ trả OK. ⚠️ API chưa cho phép origin `https://v-ai.jp` (preflight 403, đo 2026-12-25): thêm trước khi đưa lên |
 | 会社概要 | `#company` | Bổ sung 所在地・設立・代表者・電話番号 khi có thông tin chính thức |
 | Privacy policy | footer + form note | Trỏ `https://vnext.co.jp/privacy-policy.html` (chính sách cấp công ty). Chưa có văn bản 利用規約 riêng nên link ấy đã gỡ |
-
-## Ảnh minh hoạ sản phẩm
-
-Trang đang dùng `assets/shot-{brain,kaimei,cad,protect}.webp` (800×500). Hero `assets/hero-platform.webp`
-(1536×1024) gồm 4 cảnh, mỗi cảnh cho thấy một sản phẩm **làm gì**. Ảnh **không có chữ**: tên, câu giải thích
-và logo ở giữa là HTML (`data-hero-cap`, `data-hero-mark`), đặt theo % của ảnh. Nền hero `#d6ecfc` phải khớp
-nền ảnh. Ảnh hero và 4 card do Codex vẽ (2026-12-25): đầu vào → AI → kết quả.
-Đừng thay bằng ảnh đẹp mà không nói được sản phẩm làm gì.
-
-**Câu chữ:** nói việc cụ thể, không khẩu hiệu chung chung (価値創出, 競争力の強化…), không nhãn tiếng Anh in hoa phía trên
-tiêu đề, không chữ chuyển màu, không bảng điều khiển giả. Chữ nhỏ nhất 12px (trừ dòng slogan ở header). Tên sản phẩm trong đoạn văn bọc `.nb` để
-không bị cắt ở dấu gạch nối.
-
-Bốn ảnh card là 4 cảnh ấy vẽ lớn, cùng phong cách 3D; để trống góc trên trái cho nhãn.
-
-Bản cũ (`assets/img/`): ba card dùng `<picture>`: trình duyệt lấy WebP, `.png` là bản dự phòng.
-
-| File | WebP | PNG |
-|---|---|---|
-| `assets/img/shot-brain.*` | 19 KB | 304 KB |
-| `assets/img/shot-kaimei.*` | 23 KB | 312 KB |
-| `assets/img/shot-cad.*` | 33 KB | 349 KB |
-
-Kích thước gốc 800×500 (tỉ lệ 8:5), hiển thị ở 356×218 nên vẫn nét trên màn
-Retina. Bản gửi tới ~1.1 MB mỗi ảnh đã được thu nhỏ và nén lại — đừng ghi đè
-bằng file gốc chưa xử lý.
-
-Thay ảnh khác: giữ đúng tỉ lệ 8:5, xuất cả `.webp` và `.png` cùng tên, rồi cập
-nhật khoá `brain.alt` / `kaimei.alt` / `cad.alt` trong `i18n.js` cho cả ba ngôn ngữ.
 
 ## Ngôn ngữ — hiện CHỈ tiếng Nhật
 
@@ -162,34 +144,7 @@ Thêm chuỗi mới: đặt khoá vào cả ba ngôn ngữ trong `i18n.js`, rồ
 Chiều cao 3 card được `main.js` đo và cân lại sau mỗi lần đổi ngôn ngữ — độ dài
 chữ mỗi thứ tiếng khác nhau nên không thể khoá cứng theo số dòng.
 
-## Chuyển động
-
-Theo ngân sách trong `references/effects.md` của skill `vnext-ui`:
-
-| Hiệu ứng | Chi tiết |
-|---|---|
-| Nền chuyển động | **1 vùng duy nhất** — quầng sáng `.hero__aura` trôi 26s ở hero |
-| Vào màn | `slide-up` 350ms, stagger 60ms, tối đa 6 bậc mỗi cụm |
-| Header | Đổ bóng nhẹ khi rời đỉnh trang |
-| Điều hướng | Gạch chân mục đang xem, tính theo vị trí cuộn |
-| Hover | Card nâng 4px + logo sản phẩm phóng 1.05 + ô capture đổ bóng + CTA ấm lên; STEP mọc vạch xanh; FAQ sáng nền + dấu Q nhích; nút nhấc 1px; link footer mọc gạch chân |
-| Bấm | Nút và CTA lún 1px (`:active`) |
-
-Toàn bộ hover nằm trong `@media (hover:hover) and (pointer:fine)` nên máy cảm ứng
-không bị kẹt trạng thái; `@media (hover:none)` tắt hiệu ứng nhấc.
-
-Hiệu ứng vào màn dùng thuộc tính `translate`/`scale` riêng, **không dùng**
-`transform` — nếu dùng chung thì `.reveal.is-in{transform:none}` sẽ triệt tiêu
-mọi `transform` khi hover trên cùng phần tử.
-
-Token thời lượng/easing nằm ở `:root` trong `styles.css` (`--dur-fast` 150ms,
-`--dur` 250ms, `--dur-slow` 350ms, `--ease-spring`). Không có animation lặp vô
-tận trên nội dung — chỉ nền hero. `prefers-reduced-motion: reduce` tắt toàn bộ.
-
-Nội dung không phụ thuộc JS: class `.js` được gắn trong `<head>`, nếu JS lỗi thì
-mọi phần tử `.reveal` hiện bình thường thay vì ẩn vĩnh viễn.
-
 ## Design tokens
 
-Navy `#0a2550` · Blue `#1e63d6` · V-Brain `#0a3d91` · V-Kaimei `#c2410c` ·
-Zumen-Agent `#15803d` · V-Protect `#6b4fc8` (tím nhạt `#8f78e6` cho hình) · Font: Noto Sans JP + Space Grotesk.
+Ink `#14171f` · chữ phụ `#59616e` · kẻ `#e2e5ea` · V-Brain `#1b55c4` · V-Kaimei `#c4620f` · Zumen-Agent `#16805a` ·
+V-Protect `#6b4fc8` · Font: Noto Sans JP + Barlow (số, tên sản phẩm) + JetBrains Mono (mã nguồn).
