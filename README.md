@@ -104,7 +104,12 @@ Trang đang dùng `assets/shot-{brain,kaimei,cad,protect}.webp` (800×500). Hero
 và logo ở giữa là HTML (`data-hero-cap`, `data-hero-mark`), đặt theo % của ảnh. Nền hero `#d6ecfc` phải khớp
 nền ảnh. Ảnh hero và 4 card do Codex vẽ (2026-12-25): đầu vào → AI → kết quả.
 Đừng thay bằng ảnh đẹp mà không nói được sản phẩm làm gì.
-Bốn ảnh card là 4 cảnh ấy vẽ lớn, cùng phong cách 3D; để trống góc trên trái cho nhãn. `shot-cad.webp` hiện cắt từ hero.
+
+**Câu chữ:** nói việc cụ thể, không khẩu hiệu chung chung (価値創出, 競争力の強化…), không nhãn tiếng Anh in hoa phía trên
+tiêu đề, không chữ chuyển màu, không bảng điều khiển giả. Chữ nhỏ nhất 12px (trừ dòng slogan ở header). Tên sản phẩm trong đoạn văn bọc `.nb` để
+không bị cắt ở dấu gạch nối.
+
+Bốn ảnh card là 4 cảnh ấy vẽ lớn, cùng phong cách 3D; để trống góc trên trái cho nhãn.
 
 Bản cũ (`assets/img/`): ba card dùng `<picture>`: trình duyệt lấy WebP, `.png` là bản dự phòng.
 
