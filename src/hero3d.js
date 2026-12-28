@@ -16,17 +16,17 @@ varying float vU,vV,vF;varying vec2 vD;
 float bump(float a){float d=abs(mod(a-uFocus+PI,2.*PI)-PI);return exp(-d*d/.42)*uAmt;}
 vec3 blade(float u,float v,float ph,out float ang){
   float k=uBloom;
-  ang=ph+(1.26+.08*sin(uT*.5))*pow(u,1.1)*k;
+  ang=ph+(1.42+.08*sin(uT*.5))*pow(u,1.1)*k;
   float f=bump(ang);
-  float r=mix(.76,mix(1.02,2.33,k),u);
+  float r=mix(.76,mix(1.02,2.24,k),u);
   /* mặt cánh xoay dần từ dựng đứng ở gốc tới nằm nghiêng ở ngọn; sóng 4 nhịp nên luôn đối xứng */
-  float tw=mix(1.10,.42,smoothstep(0.,.85,u))+.10*sin(uT*.8-u*2.6)*u;
-  float w=(.26+1.22*smoothstep(0.,.66,u))*sqrt(max(1.-pow(u,4.2),.0004))*mix(.45,1.,k);
+  float tw=mix(.62,.36,smoothstep(0.,.85,u))+.10*sin(uT*.8-u*2.6)*u;
+  float w=(.62+1.02*smoothstep(0.,.7,u))*sqrt(max(1.-pow(u,6.5),.0004))*mix(.45,1.,k);
   vec3 er=vec3(cos(ang),sin(ang),0.),et=vec3(-er.y,er.x,0.);
   float s=v-.5;
   vec3 c=er*r+vec3(0.,0.,(.36*sin(PI*u*.90)+.08*f*u)*k-.12);
   vec3 b=et*cos(tw)+vec3(0.,0.,1.)*sin(tw),n=normalize(cross(er,b));
-  return c+b*s*w+n*(.25-s*s)*.58*w;
+  return c+b*s*w+n*(.25-s*s)*.46*w;
 }`;
 const PLACE = /* glsl */`
   float uu=1.-pow(1.-uv.x,1.7);
@@ -50,7 +50,7 @@ export function make() {
   key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 5; key.shadow.bias = -.0006; key.shadow.normalBias = .03;
   Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 2, far: 16 });
   const rim = new THREE.DirectionalLight(0xdfe8ff, 1.1); rim.position.set(5, -3, 3);
-  const heart = new THREE.PointLight(0xff9a2a, 9, 4.2, 1.6); heart.position.set(0, 0, .5);
+  const heart = new THREE.PointLight(0xffa53a, 3, 4.2, 1.6); heart.position.set(0, 0, .5);
   const root = new THREE.Group(); scene.add(root, key, rim); root.add(heart);
 
   /* ---- Cánh ---- */
@@ -79,11 +79,11 @@ vec3 hue(vec2 d){
   float m=min(vV,1.-vV)*2.;
   vec3 c=h*mix(.55,1.18,smoothstep(0.,.55,vU));
   c=mix(c,h*1.35+.06,(1.-smoothstep(.0,.55,m))*.55);          // ánh sáng xuyên qua chỗ mỏng gần mép
-  c=mix(c,vec3(1.,.47,.07),(1.-smoothstep(0.,.26,vU))*.9);     // gốc cánh nhận sáng từ lõi
-  float d=min(vV,1.-vV)*(.26+1.22*smoothstep(0.,.66,vU))*sqrt(max(1.-pow(vU,4.2),.0004));
+  c=mix(c,vec3(.93,.33,.012),(1.-smoothstep(.02,.20,vU))*.92);     // gốc cánh nhận sáng từ lõi
+  float d=min(vV,1.-vV)*(.62+1.02*smoothstep(0.,.7,vU))*sqrt(max(1.-pow(vU,6.5),.0004));
   d=min(d,(1.-vU)*1.5);
-  float bevel=smoothstep(.040,.012,d);
-  c=mix(c,mix(h,vec3(1.),.55),bevel*.8);
+  float bevel=smoothstep(.034,.020,d);
+  c=mix(c,mix(h,vec3(1.),.74),bevel*.9);
   diffuseColor.rgb=c*(1.+.55*vF);`);
   };
   const blades = new THREE.InstancedMesh(geo, mat, N); const id = new THREE.Matrix4(); for (let i = 0; i < N; i++) blades.setMatrixAt(i, id);
@@ -116,7 +116,7 @@ if (api) {
     /* Mở màn: nụ khép → nở, xoay mặt về phía người xem */
     gsap.timeline({ defaults: { ease: "expo.out" } })
       .to(U.uBloom, { value: 1, duration: 3.2 }, .15).to(pose, { rx: 0, ry: 0, s: 1, duration: 3.4 }, 0).from(pose, { spin: -2.6, duration: 3.8 }, 0)
-      .from(".core", { opacity: 0, scale: .6, duration: 1.6, ease: "expo.out" }, .5).to(U.uAmt, { value: 1, duration: 2.4, ease: "sine.inOut" }, 2.2);
+      .from(".core", { scale: .55, duration: 3, ease: "expo.out" }, 0).to(U.uAmt, { value: 1, duration: 2.4, ease: "sine.inOut" }, 2.2);
     const lx = gsap.quickTo(look, "x", { duration: 1.4, ease: "power3" }), ly = gsap.quickTo(look, "y", { duration: 1.4, ease: "power3" });
     let t = 0, f = ANG.brain;
     gsap.ticker.add((_, ms) => {
@@ -128,7 +128,7 @@ if (api) {
       U.uFocus.value = f;
       if (t > 3) { const a = Math.atan2(Math.sin(f), Math.cos(f)); light(a > Math.PI / 2 ? "brain" : a > 0 ? "kaimei" : a > -Math.PI / 2 ? "protect" : "zumen"); }
       root.rotation.set(pose.rx + look.y * .22, pose.ry + look.x * .26, 0); root.scale.setScalar(pose.s);
-      heart.intensity = 9 + Math.sin(t * 1.4) * 2.2;
+      heart.intensity = 3 + Math.sin(t * 1.4);
       paint();
     });
     new IntersectionObserver(([e]) => { shown = e.isIntersecting; }).observe(cv);
