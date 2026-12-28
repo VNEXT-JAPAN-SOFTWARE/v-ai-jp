@@ -27,7 +27,7 @@ Trang không còn dùng `assets/img/shot-*` và `assets/img/kaimei-diagnosis.web
 Theo cách các trang nền tảng nhiều sản phẩm đang làm (Linear, Attio, Harvey, Glean, Cohere):
 
 - **Hero là một vật thể 3D duy nhất**: đoá hoa động học quanh VNEXT AI (ý tưởng và hình mẫu của Codex, dựng bằng Three.js + GSAP).
-  28 cánh giống hệt nhau, hình dạng tính bằng công thức trong vertex shader nên luôn tròn và đúng tâm. Màu gắn với vị trí: cánh quay
+  20 cánh giống hệt nhau, hình dạng tính bằng công thức trong vertex shader nên luôn tròn và đúng tâm. Màu gắn với vị trí: cánh quay
   tới vùng nào thì thành màu sản phẩm ở đó. Không thêm icon hay mảnh rời; việc của từng sản phẩm nằm ở các cảnh ngay bên dưới.
   `hero-still.webp` chỉ dùng khi không có JS/WebGL. Có nút dừng, đứng yên khi máy đặt giảm chuyển động.
   Đã thử và bỏ: ảnh văn phòng, phong cảnh nhiều vật rời, ẩn dụ (sách, chùa, tường thành), mảnh giấy bật từng góc, nét khắc xoắn ốc.

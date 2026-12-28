@@ -3,12 +3,11 @@
    Cánh quay chậm qua bốn vùng màu; màu gắn với vị trí nên cánh đi tới đâu thành màu sản phẩm ở đó.
    Bundle ra assets/hero3d.js, xem README. */
 import * as THREE from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import gsap from "gsap";
 
 const box = document.getElementById("flow"), cv = document.getElementById("hero-canvas"), disc = document.querySelector(".disc"), still = document.getElementById("still");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const N = 28, TAU = Math.PI * 2;
+const N = 20, TAU = Math.PI * 2;
 
 const BLADE = /* glsl */`
 uniform float uT,uBloom,uSpin,uFocus,uAmt;
@@ -17,30 +16,37 @@ varying float vU,vV,vF;varying vec2 vD;
 float bump(float a){float d=abs(mod(a-uFocus+PI,2.*PI)-PI);return exp(-d*d/.42)*uAmt;}
 vec3 blade(float u,float v,float ph,out float ang){
   float k=uBloom;
-  ang=ph+(1.28+.10*sin(uT*.5))*pow(u,1.12)*k;
+  ang=ph+(1.26+.08*sin(uT*.5))*pow(u,1.1)*k;
   float f=bump(ang);
-  float r=mix(.80,mix(1.02,2.32,k),u);
+  float r=mix(.76,mix(1.02,2.33,k),u);
   /* mặt cánh xoay dần từ dựng đứng ở gốc tới nằm nghiêng ở ngọn; sóng 4 nhịp nên luôn đối xứng */
-  float tw=mix(1.36,.40,smoothstep(0.,.95,u))+.13*sin(uT*.8-u*2.6)*u;
-  float w=(.13+.95*smoothstep(0.,.62,u))*sqrt(max(1.-pow(u,5.),.0004))*mix(.45,1.,k);
+  float tw=mix(1.10,.42,smoothstep(0.,.85,u))+.10*sin(uT*.8-u*2.6)*u;
+  float w=(.26+1.22*smoothstep(0.,.66,u))*sqrt(max(1.-pow(u,4.2),.0004))*mix(.45,1.,k);
   vec3 er=vec3(cos(ang),sin(ang),0.),et=vec3(-er.y,er.x,0.);
   float s=v-.5;
-  vec3 c=er*r+vec3(0.,0.,(.42*sin(PI*u*.90)+.10*f*u)*k-.12);
+  vec3 c=er*r+vec3(0.,0.,(.36*sin(PI*u*.90)+.08*f*u)*k-.12);
   vec3 b=et*cos(tw)+vec3(0.,0.,1.)*sin(tw),n=normalize(cross(er,b));
-  return c+b*s*w+n*(.25-s*s)*.55*w;
+  return c+b*s*w+n*(.25-s*s)*.58*w;
 }`;
 const PLACE = /* glsl */`
   float uu=1.-pow(1.-uv.x,1.7);
   float a0;float ph=aI*${(TAU / N).toFixed(8)}+uSpin;vec3 P=blade(uu,uv.y,ph,a0);`;
 
+/* Phòng chụp: nền xám sáng và các hộp đèn dài, để kính có vệt phản chiếu sắc và sạch */
+function studio() {
+  const s = new THREE.Scene(); s.add(new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16), new THREE.MeshBasicMaterial({ color: 0x8b8f98, side: THREE.BackSide })));
+  const lamp = (w, h, x, y, z, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
+  lamp(14, 2.2, -5, 9, 8, 9); lamp(2, 12, -12, 0, 6, 5); lamp(2, 12, 12, 2, 6, 4); lamp(9, 1.2, 5, -9, 8, 3.5); lamp(12, 1.1, -3, 6.5, 13, 8); lamp(1, 10, 7, 1, 13, 5); lamp(6, .8, 3, -7, 12, 4);
+  return s;
+}
 export function make() {
   const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, .1, 50); cam.position.z = 13.4;
-  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .03).texture; scene.environmentIntensity = .38;
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(studio(), .012).texture; scene.environmentIntensity = .85;
 
-  const key = new THREE.DirectionalLight(0xfff6ec, 2.5); key.position.set(-3.4, 5, 6.2); key.castShadow = true;
+  const key = new THREE.DirectionalLight(0xfff6ec, 1.9); key.position.set(-3.4, 5, 6.2); key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 5; key.shadow.bias = -.0006; key.shadow.normalBias = .03;
   Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 2, far: 16 });
   const rim = new THREE.DirectionalLight(0xdfe8ff, 1.1); rim.position.set(5, -3, 3);
@@ -49,9 +55,9 @@ export function make() {
 
   /* ---- Cánh ---- */
   const U = { uT: { value: 0 }, uBloom: { value: calm ? 1 : 0 }, uSpin: { value: 0 }, uFocus: { value: 2.36 }, uAmt: { value: 0 } };
-  const geo = new THREE.PlaneGeometry(1, 1, 96, 14);
+  const geo = new THREE.PlaneGeometry(1, 1, 110, 34);
   geo.setAttribute("aI", new THREE.InstancedBufferAttribute(Float32Array.from({ length: N }, (_, i) => i), 1));
-  const mat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .30, metalness: 0, clearcoat: .7, clearcoatRoughness: .22, sheen: .25, sheenRoughness: .5, sheenColor: new THREE.Color(0xffffff), side: THREE.DoubleSide });
+  const mat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .13, metalness: 0, ior: 1.5, clearcoat: 1, clearcoatRoughness: .03, specularIntensity: 1, side: THREE.DoubleSide });
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, U);
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\n" + BLADE)
@@ -70,11 +76,14 @@ vec3 hue(vec2 d){
   return mix(mix(G,V,x),mix(B,O,x),y);
 }`).replace("#include <color_fragment>", `
   vec3 h=hue(vD);
-  vec3 c=mix(h*.35,h,smoothstep(0.,.45,vU));
-  c=mix(c,mix(h,vec3(1.),.30),smoothstep(.5,1.,vU)*.5);
-  c=mix(c,vec3(1.,.50,.10),(1.-smoothstep(0.,.24,vU))*.85);
-  float e=smoothstep(.055,.0,min(vV,1.-vV))+smoothstep(.985,1.,vU);
-  c=mix(c,mix(h,vec3(1.),.72),clamp(e,0.,1.)*.7);
+  float m=min(vV,1.-vV)*2.;
+  vec3 c=h*mix(.55,1.18,smoothstep(0.,.55,vU));
+  c=mix(c,h*1.35+.06,(1.-smoothstep(.0,.55,m))*.55);          // ánh sáng xuyên qua chỗ mỏng gần mép
+  c=mix(c,vec3(1.,.47,.07),(1.-smoothstep(0.,.26,vU))*.9);     // gốc cánh nhận sáng từ lõi
+  float d=min(vV,1.-vV)*(.26+1.22*smoothstep(0.,.66,vU))*sqrt(max(1.-pow(vU,4.2),.0004));
+  d=min(d,(1.-vU)*1.5);
+  float bevel=smoothstep(.040,.012,d);
+  c=mix(c,mix(h,vec3(1.),.55),bevel*.8);
   diffuseColor.rgb=c*(1.+.55*vF);`);
   };
   const blades = new THREE.InstancedMesh(geo, mat, N); const id = new THREE.Matrix4(); for (let i = 0; i < N; i++) blades.setMatrixAt(i, id);
