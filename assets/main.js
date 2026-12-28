@@ -5,6 +5,38 @@
 
   addEventListener("scroll", () => $(".head").classList.toggle("off", scrollY > 8), { passive: true });
 
+  /* ---- Hero: video chồng lên ảnh tĩnh, bắt đầu đúng khung của ảnh nên không giật. Lỗi hoặc giảm chuyển động thì còn ảnh. ---- */
+  const film = $("#film"), still = $("#still"), one = $("#flow");
+  if (film && !calm && !navigator.connection?.saveData) {
+    const STILL_AT = 10.4;
+    const STEPS = [[2.7, "brain"], [4.9, "kaimei"], [7.2, "zumen"], [10.6, "protect"]];
+    let stopped = false, seen = true, started = false;
+    const light = () => {
+      const now = stopped ? undefined : STEPS.find(([end]) => film.currentTime < end)?.[1];
+      one.classList.toggle("live", !!now);
+      $$(".room", one).forEach(r => r.classList.toggle("on", r.dataset.c === now));
+    };
+    const sync = () => { if (!stopped && seen && !document.hidden) film.play().catch(() => {}); else film.pause(); };
+    film.addEventListener("loadedmetadata", () => { film.currentTime = STILL_AT; });
+    film.addEventListener("playing", () => {
+      if (started) return;
+      started = true; film.classList.add("go"); still.hidden = false;
+    });
+    film.addEventListener("timeupdate", () => { if (started) light(); });
+    still.addEventListener("click", () => {
+      stopped = !stopped;
+      still.textContent = stopped ? "動きを再開する" : "動きを止める";
+      sync(); light();
+    });
+    const load = () => {
+      film.hidden = false;
+      film.src = matchMedia("(max-width:760px)").matches ? "assets/hero-m.mp4" : "assets/hero.mp4";
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(film.parentElement);
+      document.addEventListener("visibilitychange", sync);
+    };
+    if (document.readyState === "complete") load(); else addEventListener("load", load, { once: true });
+  }
+
   /* ---- Cảnh chạy của từng sản phẩm. HTML mang sẵn trạng thái CUỐI; chạy = lùi về đầu rồi mở từng bước. ---- */
   const runs = new Map();
   const sleep = async (ms, sc, id) => { await new Promise(r => setTimeout(r, ms)); return runs.get(sc) === id; };

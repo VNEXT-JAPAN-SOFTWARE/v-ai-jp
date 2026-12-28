@@ -14,6 +14,7 @@ assets/styles.css     Token màu, bố cục, responsive
 assets/main.js        Cảnh chạy của từng sản phẩm, demo bấm được, form
 src/hero/             Nguồn hero 3D (Blender)
 assets/hero-still*.webp  Ảnh hero, máy bàn và điện thoại
+assets/hero*.mp4         Hero chuyển động (12 giây, lặp), chồng lên ảnh hero
 assets/bg-*.webp      Nền khung demo của 4 sản phẩm (Codex vẽ, 2026-12-28)
 assets/brand/*.svg    Logo 4 sản phẩm
 assets/img/og-image.png  Ảnh chia sẻ 1200×630
@@ -44,7 +45,16 @@ pip install bpy pillow numpy                  # Blender dạng thư viện, Pyth
 node src/hero/shot.js && node src/hero/mark.js   # cần Playwright; chụp giao diện và logo ra PNG
 python src/hero/scene.py /tmp/f 2000 64 208 209 1   # <đầu ra> <rộng> <mẫu> <khung đầu> <khung cuối> <bước>
 python src/hero/comp.py /tmp/f208.png still.png     # ghép lên nền trắng
+
+# Bản chuyển động: 240 khung, 20 khung/giây, khoảng 1,5 giờ trên CPU 4 nhân
+python src/hero/scene.py /tmp/f 1200 20 0 240 1
+for i in $(seq -f %03g 0 239); do python src/hero/comp.py /tmp/f$i.png /tmp/c$i.png; done
+ffmpeg -framerate 20 -i /tmp/c%03d.png -vf "scale=out_color_matrix=bt709:out_range=tv" -c:v libx264 -crf 21 \
+  -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart assets/hero.mp4
 ```
+
+Bản điện thoại `hero-m.mp4` là cùng khung hình, thu về 800×488. Đổi nhịp trong `scene.py` thì sửa luôn `STEPS` và `STILL_AT`
+trong `assets/main.js` (mốc sáng tên sản phẩm, và khung trùng với ảnh tĩnh).
 
 Phần còn lại của trang vẫn là HTML/CSS/JS thuần, không cần build.
 
