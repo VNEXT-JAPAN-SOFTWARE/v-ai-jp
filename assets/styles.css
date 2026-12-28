@@ -33,20 +33,29 @@ h2{font-weight:700;font-size:clamp(28px,3.3vw,44px);line-height:1.4;letter-spaci
 .lead{margin:10px auto 0;font-size:18px;color:var(--sub)}
 .one{--d:min(600px,46vw);display:grid;grid-template-columns:1fr var(--d) 1fr;grid-template-rows:1fr 1fr;column-gap:52px;margin-top:34px}
 .disc{--img:url(hero-enterprise.webp);grid-area:1/2/3/3;position:relative;width:var(--d);height:var(--d);filter:drop-shadow(0 18px 26px rgba(20,23,31,.2))}
-.quad{position:absolute;width:50%;height:50%;background:var(--img) 0 0/200% 200%;transition:transform .45s var(--ease),filter .35s}
+.quad{position:absolute;width:50%;height:50%;background:var(--img) 0 0/200% 200%;overflow:hidden;transition:translate .5s var(--ease),filter .35s}
 .quad-brain{left:0;top:0;border-radius:100% 0 0 0;--x:-1;--y:-1}.quad-kaimei{right:0;top:0;border-radius:0 100% 0 0;background-position:100% 0;--x:1;--y:-1}
 .quad-zumen{left:0;bottom:0;border-radius:0 0 0 100%;background-position:0 100%;--x:-1;--y:1}.quad-protect{right:0;bottom:0;border-radius:0 0 100% 0;background-position:100% 100%;--x:1;--y:1}
 /* Mở trang: bốn mảnh ghép lại thành một. Chỉ một lần. */
 .js .quad{animation:join 1.1s var(--ease) both}@keyframes join{from{transform:translate(calc(var(--x)*26%),calc(var(--y)*26%));opacity:0}}
+/* Mảnh giấy rời: vị trí theo % của phần tư, hình lấy từ một atlas (hero-parts.webp). Trạng thái tĩnh = trạng thái cuối. */
+.quad i{position:absolute;display:block;background-image:url(hero-parts.webp);background-repeat:no-repeat;translate:calc(var(--mx,0)*var(--z,0)*1px) calc(var(--my,0)*var(--z,0)*1px)}
+.quad .scan{left:16.5%;top:14.5%;width:32%;height:3.2%;background:linear-gradient(transparent,rgba(244,162,30,.85),transparent);opacity:0;translate:none}
+.disc .quad.on{translate:calc(var(--x)*1.3%) calc(var(--y)*1.3%)}
+/* Cung sáng quanh lõi: chỉ phần đang chạy, dài dần theo tiến độ */
+@property --p{syntax:'<angle>';inherits:false;initial-value:0deg}
+.orbit{position:absolute;inset:31%;border-radius:50%;background:conic-gradient(from var(--from,0deg),#f4a21e var(--p),transparent 0);opacity:0}
 .core{position:absolute;inset:32.6%;border-radius:50%;background:var(--img) 50% 50%/330% 330%;box-shadow:0 0 0 1px rgba(80,60,30,.08),0 5px 16px rgba(20,23,31,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;font-size:calc(var(--d)*.042);pointer-events:none}
 .core img{width:2.9em}.core b{font:700 1.3em/1 Barlow,sans-serif}
 .js .core{animation:core .8s .55s var(--ease) both}@keyframes core{from{opacity:0;transform:scale(.86)}}
-.room{align-self:center;display:grid;justify-items:start;text-align:left;line-height:1.5}
+.room{transition:opacity .45s;align-self:center;display:grid;justify-items:start;text-align:left;line-height:1.5}
 .room b{font-size:34px;line-height:1.3;color:var(--c)}.room em{font:600 20px/1.4 Barlow,sans-serif}.room small{font-size:15px;color:var(--sub);white-space:nowrap}
 .r-brain,.r-zumen{grid-column:1;justify-items:end;text-align:right}.r-kaimei,.r-protect{grid-column:3}.r-brain,.r-kaimei{grid-row:1}.r-zumen,.r-protect{grid-row:2}
 /* Chỉ vào phần nào thì phần đó tách nhẹ ra, ba phần kia lùi lại */
-@media (hover:hover){.one:has(a[data-c=brain]:hover) .quad-brain,.one:has(a[data-c=kaimei]:hover) .quad-kaimei,.one:has(a[data-c=zumen]:hover) .quad-zumen,.one:has(a[data-c=protect]:hover) .quad-protect{transform:translate(calc(var(--x)*3%),calc(var(--y)*3%));filter:none!important}.one:has(a[data-c]:hover) .quad{filter:saturate(.45) opacity(.55)}}
+@media (hover:hover){.one:has(a[data-c=brain]:hover) .quad-brain,.one:has(a[data-c=kaimei]:hover) .quad-kaimei,.one:has(a[data-c=zumen]:hover) .quad-zumen,.one:has(a[data-c=protect]:hover) .quad-protect{translate:calc(var(--x)*3%) calc(var(--y)*3%);filter:none!important}.one:has(a[data-c]:hover) .quad{filter:saturate(.45) opacity(.55)}}
+.one.live:not(:has(a[data-c]:hover)) .room:not(.on){opacity:.5}
 .acts{display:flex;justify-content:center;gap:12px;margin-top:38px}
+.still{margin-top:16px;font-size:13px;color:var(--sub);text-decoration:underline;text-underline-offset:3px}.still:hover{color:var(--ink)}
 
 .stage{position:relative;border-radius:16px;overflow:hidden;background:var(--c);isolation:isolate}
 .stage>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}

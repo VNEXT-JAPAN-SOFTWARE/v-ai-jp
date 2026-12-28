@@ -28,6 +28,10 @@ Theo cách các trang nền tảng nhiều sản phẩm đang làm (Linear, Atti
 - **Hero là một vật thể duy nhất**: đĩa giấy cắt lớp (Codex vẽ, 2026-12-28), bốn phần tư bằng nhau = bốn sản phẩm, tâm = VNEXT AI.
   Mỗi phần vẽ đúng thứ sản phẩm làm việc với: tài liệu và câu trả lời, máy cũ và sơ đồ, bản vẽ CAD, mã nguồn dưới kính lúp.
   Màu vàng chỉ dùng cho phần AI đã làm. Đừng quay lại ẩn dụ (sách, chùa, tường thành): khách không đoán ra sản phẩm.
+  **Chuyển động:** `hero-enterprise.webp` là nền *trước khi AI làm*; `hero-parts.webp` là atlas các mảnh giấy rời (bong bóng, mũi tên, ô sơ đồ,
+  con trỏ, kính lúp…), đặt theo % trong từng `.quad`. CSS mang sẵn trạng thái cuối, `ACTS` trong `main.js` lùi về đầu rồi diễn lần lượt
+  bốn phần, nghỉ 5 giây rồi lặp. Tự dừng khi ra khỏi màn hình, có nút dừng, tắt hẳn khi máy đặt giảm chuyển động.
+  Thay ảnh thì phải thay cả hai file cùng lúc.
   CSS cắt đường tròn, tâm và đường chia nên luôn đúng hình học; chữ là HTML. Đã thử và bỏ: ảnh người/văn phòng (trông như ảnh AI làm sẵn),
   phong cảnh nhiều vật rời (lẻ tẻ, lệch), ký hiệu nhỏ và đường nối (khó hiểu). Phép thử khi thay ảnh: thu nhỏ vẫn thấy VNEXT AI là tâm;
   ảnh xám vẫn đếm được bốn phần; hai cặp nhãn thẳng hàng.
